@@ -1,0 +1,15 @@
+# CrowdHuman — the primary benchmark.
+# 22.6 persons/image and 2.4 genuinely-overlapping pairs/image: the regime where greedy
+# NMS provably destroys recall, which is why this is the primary dataset for RQ3.
+name: crowdhuman
+converter: crowdhuman
+root: data/raw/crowdhuman
+# "full" = the amodal fbox (covers the occluded part). This is the benchmark standard and
+# what published MR^-2 figures refer to. "visible" is an easier, non-comparable task.
+box_source: full
+min_height: 20.0
+url: https://www.crowdhuman.org/download.html
+notes: >
+  Manual download (licence acceptance required). Extract all Images zip parts and place
+  annotation_train.odgt / annotation_val.odgt at the root. Test labels are not public, so
+  `val` is the evaluation split throughout this project.

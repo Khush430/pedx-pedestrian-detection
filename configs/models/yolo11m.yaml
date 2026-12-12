@@ -1,0 +1,4 @@
+_base_: _base.yaml
+name: yolo11m
+weights: yolo11m.pt
+family: one-stage

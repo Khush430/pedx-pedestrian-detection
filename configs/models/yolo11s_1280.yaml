@@ -1,0 +1,6 @@
+# Same weights at double the input size. Isolates the effect of resolution from the effect
+# of capacity: distant pedestrians occupy under 40 px, so recall on the Small subset is
+# expected to improve markedly while FPS roughly quarters.
+_base_: yolo11s.yaml
+name: yolo11s@1280
+imgsz: 1280

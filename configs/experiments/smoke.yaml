@@ -1,0 +1,23 @@
+# A fast end-to-end check on the synthetic dataset. No download, no training, ~1 minute.
+# Run this after any change to the evaluation or NMS code.
+name: smoke
+device: auto
+seed: 42
+
+dataset: synthetic
+
+models:
+  - yolo11n
+
+extra:
+  nms_variants: [none, greedy, soft-gaussian, crowd-aware-hard, crowd-aware]
+  iou_threshold: 0.60
+  crowd_aware_iou: 0.50
+
+eval:
+  fppi_range: [0.01, 1.0]
+  n_fppi_points: 9
+  iou_threshold: 0.5
+  subsets:
+    Reasonable: [50.0, .inf, 0.65, 1.0]
+    All:        [20.0, .inf, 0.20, 1.0]

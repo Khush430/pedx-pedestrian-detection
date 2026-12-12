@@ -1,0 +1,9 @@
+# Synthetic controlled-density benchmark — generated locally, no download.
+# Occlusion is an independent variable here, so a difference in MR^-2 across overlap levels
+# is attributable to overlap alone. This is the cleanest test of the RQ3 mechanism.
+name: synthetic
+converter: synthetic
+root: data/processed/synthetic
+min_height: 20.0
+url: generated locally
+notes: Run `pedx data synth` to generate. Used by the test suite and for smoke tests.

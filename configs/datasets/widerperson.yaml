@@ -1,0 +1,16 @@
+# WiderPerson — the cross-dataset generalisation test.
+# Surveillance-style imagery from malls, parks, stations and plazas: closer to the
+# deployment setting than CrowdHuman's web-sourced photos. Train on CrowdHuman, evaluate
+# here, and the result is evidence the findings are not an artefact of one dataset.
+name: widerperson
+converter: widerperson
+root: data/raw/widerperson
+min_height: 20.0
+url: http://www.cbsr.ia.ac.cn/users/sfzhang/WiderPerson/
+notes: >
+  Manual download via request form. Note the annotation-protocol conflict: WiderPerson gives
+  cyclists their own "rider" class while CrowdHuman labels them as persons. rider_policy
+  controls this; "ignore" is the default so a labelling disagreement cannot corrupt the
+  cross-dataset comparison.
+extra:
+  rider_policy: ignore

@@ -1,0 +1,17 @@
+# MOT20 — video, tracking metrics, and the most extreme density available.
+# MOT20-01 is a crowded indoor railway station concourse; MOT20-02/03 reach 246 people per
+# frame. Free direct download, no registration.
+name: mot20
+converter: mot
+root: data/raw/MOT20
+min_height: 20.0
+url: https://motchallenge.net/data/MOT20.zip
+notes: >
+  Only the train split has public ground truth. Visibility is annotated directly (no area
+  ratio needed), making this the most reliable source for occlusion-stratified analysis.
+  Split by SEQUENCE, never by frame — adjacent frames are near-duplicates and a random
+  frame split leaks them across train/val.
+extra:
+  # 25 FPS sequences are highly redundant; a stride of 5 cuts cost with little metric change.
+  frame_stride: 5
+  sequences: null   # null = all sequences; e.g. ["MOT20-01"] for the station concourse alone

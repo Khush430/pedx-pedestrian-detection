@@ -1,0 +1,11 @@
+# Shared evaluation settings. Every model inherits these so the comparison is fair.
+backend: ultralytics
+# conf is deliberately near-zero: MR^-2 and AP both need the full precision-recall curve.
+# A realistic threshold (0.35) is applied only at deployment time, in the pipeline.
+conf: 0.001
+iou: 0.65
+# 300, not the usual 100: a single crowded CrowdHuman frame can contain more than 100 people,
+# so a lower cap would make even a perfect detector look bad for structural reasons.
+max_det: 300
+imgsz: 640
+half: false

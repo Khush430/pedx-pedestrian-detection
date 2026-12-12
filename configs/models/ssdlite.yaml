@@ -1,0 +1,11 @@
+# SSDLite-MobileNetV3 — the edge-deployment reference point. Establishes what accuracy is
+# achievable on hardware that could realistically sit on a station camera.
+name: ssdlite_mobilenet
+backend: torchvision
+weights: ssdlite320_mobilenet_v3_large
+family: one-stage
+conf: 0.001
+iou: 0.65
+max_det: 300
+imgsz: 320
+half: false

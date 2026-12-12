@@ -1,0 +1,14 @@
+# Faster R-CNN — the two-stage arm. Slower but historically strong on small objects, and
+# the accuracy/latency Pareto argument is much weaker without a two-stage point on the plot.
+# Note for RQ3: this applies NMS TWICE (RPN proposals, then final boxes), so its raw
+# candidate set is already partly filtered and its ablation is not directly comparable
+# to YOLO's. That asymmetry is a finding, not a nuisance.
+name: fasterrcnn_r50
+backend: torchvision
+weights: fasterrcnn_resnet50_fpn_v2
+family: two-stage
+conf: 0.001
+iou: 0.65
+max_det: 300
+imgsz: 800
+half: false

@@ -1,0 +1,7 @@
+# RT-DETR — the transformer arm, and a genuinely interesting control for RQ3: it is NMS-free
+# by design, so if crowd-aware suppression matters, an end-to-end detector that needs no
+# suppression at all should be strong in exactly the crowded cases where greedy NMS fails.
+_base_: _base.yaml
+name: rtdetr-l
+weights: rtdetr-l.pt
+family: transformer

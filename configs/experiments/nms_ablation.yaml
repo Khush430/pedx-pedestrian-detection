@@ -1,0 +1,42 @@
+# =====================================================================================
+# RQ3: does crowd-aware NMS recover the recall greedy NMS destroys?
+#
+# The detector is held FIXED and only the suppression algorithm varies. Inference runs once
+# and the candidate set is cached, so every variant sees byte-identical input — this is an
+# ablation, not a re-benchmark.
+#
+# Threshold note: the crowd-aware variants take a LOWER baseline IoU (0.50 vs 0.60), because
+# their density term can only ever raise it. Granting them the same baseline as greedy would
+# make them strictly more permissive by construction and the comparison would be vacuous.
+# =====================================================================================
+name: nms_ablation
+device: auto
+seed: 42
+
+dataset: crowdhuman
+
+models:
+  - yolo11s
+
+extra:
+  nms_variants:
+    - none                # upper-bound recall: what suppression is throwing away
+    - greedy              # the baseline every detector ships with
+    - soft-linear
+    - soft-gaussian       # Bodla et al., ICCV 2017
+    - cluster             # Zheng et al., 2020
+    - cluster-diou
+    - crowd-aware-hard    # ours, deletion in crowds
+    - crowd-aware         # ours, score decay in crowds
+  iou_threshold: 0.60
+  crowd_aware_iou: 0.50
+
+eval:
+  fppi_range: [0.01, 1.0]
+  n_fppi_points: 9
+  iou_threshold: 0.5
+  subsets:
+    Reasonable: [50.0, .inf, 0.65, 1.0]
+    Small:      [50.0, 75.0, 0.65, 1.0]
+    Heavy:      [50.0, .inf, 0.20, 0.65]
+    All:        [20.0, .inf, 0.20, 1.0]

@@ -1,0 +1,55 @@
+# =====================================================================================
+# RQ1 + RQ2: the main model comparison.
+#
+# RQ1  How does accuracy degrade as crowd density and occlusion increase?
+#      -> answered by the occlusion-stratified MR^-2 breakdown
+# RQ2  What is the real accuracy/latency Pareto front on commodity hardware?
+#      -> answered by the paired accuracy and latency passes
+#
+# Every model inherits the same evaluation settings from configs/models/_base.yaml, so the
+# comparison measures architecture rather than hyper-parameter effort.
+# =====================================================================================
+name: benchmark_suite
+device: auto
+seed: 42
+
+dataset: crowdhuman
+
+models:
+  - yolo11n
+  - yolo11s
+  - yolo11m
+  - yolo11s_1280
+  - rtdetr-l
+  - fasterrcnn_r50
+
+train:
+  epochs: 50
+  batch: 16
+  imgsz: 640
+  lr0: 0.01
+  optimizer: auto
+  patience: 15
+  cos_lr: true
+  # Mosaic fabricates unrealistic crowd densities and person scales, so it is disabled for
+  # the final 10 epochs to let box regression calibrate on real geometry.
+  mosaic: 1.0
+  close_mosaic: 10
+  # Blending two crowd scenes produces semi-transparent people; the ambiguous supervision
+  # is worse than no augmentation for a single-class occlusion-heavy task.
+  mixup: 0.0
+  seed: 42
+  deterministic: true
+
+eval:
+  # The standard pedestrian protocol (Dollar et al.): log-average miss rate over 9
+  # log-spaced FPPI points in [1e-2, 1e0]. Keeps results comparable with published tables.
+  fppi_range: [0.01, 1.0]
+  n_fppi_points: 9
+  iou_threshold: 0.5
+  # (min_height, max_height, min_visibility, max_visibility)
+  subsets:
+    Reasonable: [50.0, .inf, 0.65, 1.0]
+    Small:      [50.0, 75.0, 0.65, 1.0]
+    Heavy:      [50.0, .inf, 0.20, 0.65]
+    All:        [20.0, .inf, 0.20, 1.0]
